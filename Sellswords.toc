@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Sellswords
+## Notes: Shows where to hire bots: every hire broker on the world map, and a waypoint to the nearest one (/sellswords).
+## Author: blairham
+## Version: 0.0.0-dev
+## SavedVariables: SellswordsDB
+## DefaultState: enabled
+## X-License: MIT
+
+Data.lua
+Core.lua
+Map.lua
