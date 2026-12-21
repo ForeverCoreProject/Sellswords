@@ -27,4 +27,4 @@ Free bots (`.bot add <class> <role>`) and the ForeverBots addon still work on re
 `tools/brokers.tsv` is the brokers' spawns from the world database (the query is in `tools/gendata.py`); refresh it
 when the server moves or adds a broker, then `make data`. A `vX.Y.Z` tag publishes a release the launcher installs.
 
-MIT licensed. `tools/db2.py` is from [blairham/Overseer](https://github.com/blairham/Overseer) (MIT).
+MIT licensed. `tools/db2.py` is from [TrinityForeverCore/addon-overseer](https://github.com/TrinityForeverCore/addon-overseer) (MIT).
