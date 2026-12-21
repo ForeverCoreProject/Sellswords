@@ -7,6 +7,9 @@ on:
     tags: ['v*']
 permissions:
   contents: write
+# The addon's folder and .toc name. The repository is named addon-sellswords, so it can't be derived from it.
+env:
+  ADDON: Sellswords
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -18,7 +21,7 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          name=${GITHUB_REPOSITORY#*/}
+          name=$ADDON
           version=${TAG#v}
           sed -i "s/^## Version: .*/## Version: $version/" "$name.toc"
           grep -qx "## Version: $version" "$name.toc"
@@ -32,4 +35,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" "dist/${GITHUB_REPOSITORY#*/}-${TAG#v}.zip" dist/release.json --title "$TAG" --generate-notes
+        run: gh release create "$TAG" "dist/$ADDON-${TAG#v}.zip" dist/release.json --title "$TAG" --generate-notes
