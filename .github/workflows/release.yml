@@ -7,7 +7,8 @@ on:
     tags: ['v*']
 permissions:
   contents: write
-# The addon's folder and .toc name. The repository is named addon-sellswords, so it can't be derived from it.
+# The addon's folder and .toc name, named here rather than taken from the repository's name, so renaming or moving the
+# repository can't break a release.
 env:
   ADDON: Sellswords
 jobs:

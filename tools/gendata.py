@@ -6,7 +6,7 @@ Inputs:
       SELECT c.id, c.map, c.position_x, c.position_y, c.position_z, t.name, t.subname, t.faction
       FROM creature c JOIN creature_template t ON t.entry = c.id WHERE c.id BETWEEN 6110000 AND 6110299 ORDER BY c.id
   * the client's DB2 files (--dbc, enUS): UiMap.db2 (names, kinds) and UiMapAssignment.db2 (which world box each
-    map shows), read by tools/db2.py (from TrinityForeverCore/addon-overseer).
+    map shows), read by tools/db2.py (from TrinityForeverCore/Overseer).
 
 A world position becomes a map position the way the client does it: the map's box spans Region min..max, its
 x axis runs along world -Y and its y axis along world -X, scaled into UiMin..UiMax.
