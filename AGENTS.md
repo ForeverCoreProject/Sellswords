@@ -30,4 +30,22 @@ World map pins for the hire brokers and a waypoint to the nearest one. The cross
 - The server side is ForeverCore's `src/modules/PlayerbotV2/Hire/` (`HirePolicy.h`: entries 6110000-6110299 in
   blocks of 100) and `sql/custom/world/*hire_broker*` / `*westfall_sellsword*`.
 - When a test is added for a fix, break the fix and watch the test fail before trusting it.
-- Releasing is a `vX.Y.Z` tag (first `v0.0.0`); the launcher lists this repo through the website's `sources.json`.
+- Releasing is release-please's; see **Release** below. The launcher lists this repo through the website's
+  `sources.json`.
+
+## Release
+
+- **Releasing is release-please's.** Every push to `main` updates one standing pull request, `chore(main): release
+  X.Y.Z`, with the bump and the CHANGELOG.md section worked out from the Conventional Commit subjects since the last
+  release. **Merging it is the release, and only the maintainer merges it**: release-please tags `vX.Y.Z`, creates the
+  GitHub release, and calls `release.yml`, which stamps the version into the TOC, runs `make test` and `make package`
+  and attaches `Sellswords-<version>.zip` and a `release.json` marking it as the WoW Forever (interface 16001) build.
+  The launcher's Addons tab finds it because the website lists `ForeverCoreProject/Sellswords` in its `sources.json`
+  and reads the latest release. A hand-pushed tag releases nothing.
+- **PR titles are Conventional Commits** (`pr-title.yml` checks them): `feat(scope): …` is a minor bump while below
+  1.0, `fix: …` a patch, `feat!: …` breaking; `docs`/`ci`/`build`/`refactor`/`test`/`chore`/`style` are left out of the
+  changelog. The squash commit takes the PR title. A commit that reached `main` with another subject can be named for
+  release-please by a `BEGIN_COMMIT_OVERRIDE` … `END_COMMIT_OVERRIDE` block in its merged PR's body (messages
+  separated by a blank line; never write the opening marker anywhere else in a body).
+- Release-please runs as the organization's release GitHub App: `RELEASE_APP_CLIENT_ID` (variable) and
+  `RELEASE_APP_PRIVATE_KEY` (secret), both organization-wide, so its pull request triggers the checks.
